@@ -1,0 +1,72 @@
+# Non-Commercial License with Reserved Commercial Rights
+
+Copyright © 2026 Javier Cortez  
+All rights reserved.
+
+---
+
+## Permission Notice
+
+This software, including all source code, documentation, and related files (the “Software”), is provided for **personal, educational, and non-commercial use only**.
+
+You are permitted to:
+- Use the Software for personal purposes
+- Modify the Software for personal or educational use
+- Share the Software in its original or modified form **only for non-commercial purposes**
+- Host the Software for personal use (e.g., GitHub Pages)
+
+---
+
+## Restrictions
+
+You may **NOT**, without prior written permission from **Javier Cortez**:
+
+- Sell, license, sublicense, rent, or lease the Software
+- Use the Software in any product, service, or application that is monetized
+- Use the Software as part of a commercial offering (free or paid)
+- Distribute the Software as part of a paid course, subscription, or service
+- Use the Software internally or externally for business purposes
+- Rebrand or claim authorship of the Software
+
+Commercial use includes, but is not limited to:
+- Charging users for access
+- Displaying ads
+- Bundling with paid products or services
+- Using the Software to support a business operation
+
+---
+
+## Commercial Licensing
+
+Commercial use **requires explicit written permission** from the copyright holder.
+
+To request commercial licensing or permission, contact:
+
+**Javier Cortez**
+
+Permission is granted **only when explicitly provided in writing**.
+
+---
+
+## Attribution
+
+When sharing or modifying the Software for non-commercial purposes, you must retain this license and include attribution to:
+
+> Javier Cortez
+
+---
+
+## Disclaimer
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.  
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+---
+
+## Governing Law
+
+This license shall be governed and construed in accordance with the laws of the United States.
+
+---
+
+By using, copying, or modifying the Software, you agree to the terms of this license.
