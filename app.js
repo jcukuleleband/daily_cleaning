@@ -70,6 +70,16 @@ const schedule = {
   ]
 };
 
+const dayOrder = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday"
+];
+
 const dayMap = [
   "sunday",
   "monday",
@@ -80,42 +90,72 @@ const dayMap = [
   "saturday"
 ];
 
-const todayKey = dayMap[new Date().getDay()];
-const storageKey = `cleaning-${todayKey}`;
+let currentDay = dayMap[new Date().getDay()];
 
 const taskList = document.getElementById("taskList");
 const dayTitle = document.getElementById("dayTitle");
 const resetBtn = document.getElementById("resetBtn");
+const dayNav = document.getElementById("dayNav");
 
-dayTitle.textContent =
-  todayKey.charAt(0).toUpperCase() + todayKey.slice(1);
+/* ---------- Render Day Buttons ---------- */
+dayOrder.forEach(day => {
+  const btn = document.createElement("button");
+  btn.textContent = day.charAt(0).toUpperCase() + day.slice(1);
 
-const savedState =
-  JSON.parse(localStorage.getItem(storageKey)) || {};
-
-schedule[todayKey].forEach((task, index) => {
-  const li = document.createElement("li");
-
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.checked = savedState[index] || false;
-
-  checkbox.addEventListener("change", () => {
-    savedState[index] = checkbox.checked;
-    localStorage.setItem(storageKey, JSON.stringify(savedState));
-
-    if (navigator.vibrate) navigator.vibrate(20);
+  btn.addEventListener("click", () => {
+    currentDay = day;
+    renderDay();
   });
 
-  const label = document.createElement("span");
-  label.textContent = task;
-
-  li.appendChild(checkbox);
-  li.appendChild(label);
-  taskList.appendChild(li);
+  dayNav.appendChild(btn);
 });
 
+/* ---------- Render Tasks ---------- */
+function renderDay() {
+  taskList.innerHTML = "";
+
+  const storageKey = `cleaning-${currentDay}`;
+  const savedState =
+    JSON.parse(localStorage.getItem(storageKey)) || {};
+
+  dayTitle.textContent =
+    currentDay.charAt(0).toUpperCase() + currentDay.slice(1);
+
+  document.querySelectorAll("#dayNav button").forEach(btn => {
+    btn.classList.toggle(
+      "active",
+      btn.textContent.toLowerCase() === currentDay
+    );
+  });
+
+  schedule[currentDay].forEach((task, index) => {
+    const li = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = savedState[index] || false;
+
+    checkbox.addEventListener("change", () => {
+      savedState[index] = checkbox.checked;
+      localStorage.setItem(storageKey, JSON.stringify(savedState));
+
+      if (navigator.vibrate) navigator.vibrate(20);
+    });
+
+    const label = document.createElement("span");
+    label.textContent = task;
+
+    li.appendChild(checkbox);
+    li.appendChild(label);
+    taskList.appendChild(li);
+  });
+}
+
+/* ---------- Reset Button ---------- */
 resetBtn.addEventListener("click", () => {
-  localStorage.removeItem(storageKey);
-  location.reload();
+  localStorage.removeItem(`cleaning-${currentDay}`);
+  renderDay();
 });
+
+/* ---------- Initial Load ---------- */
+renderDay();
