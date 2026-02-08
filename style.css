@@ -45,3 +45,28 @@ input[type="checkbox"] {
   transform: scale(1.3);
   margin-right: 12px;
 }
+
+/* existing styles remain unchanged */
+
+#dayNav {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+#dayNav button {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 0.9rem;
+}
+
+#dayNav button.active {
+  background: #cc4444;
+  color: white;
+  border-color: #cc4444;
+}
+
